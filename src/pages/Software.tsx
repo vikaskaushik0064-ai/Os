@@ -28,13 +28,13 @@ export function Software() {
             Coming soon.
           </p>
           <div className="rise" style={{ "--d": "350ms" } as CSSProperties}>
-            <a href="#get" className="btn btn--primary">
+            <a href="#/get" className="btn btn--primary">
               Notify me
             </a>
           </div>
         </div>
         <div className="sw__phone rise rise--slow" style={{ "--d": "420ms" } as CSSProperties}>
-          <PhoneMockup screen="lock" />
+          <PhoneMockup screen="lock" boot />
         </div>
       </section>
 

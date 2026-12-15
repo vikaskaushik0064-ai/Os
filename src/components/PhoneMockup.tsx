@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { useClock } from "../hooks/useClock";
 import * as I from "./Icons";
 
@@ -8,6 +8,8 @@ interface Props {
   screen: ScreenKind;
   className?: string;
   style?: CSSProperties;
+  /** Play a power-on sequence (side button, Blyque logo + progress, wake into the screen). Tap the phone to replay. */
+  boot?: boolean;
 }
 
 function StatusBar({ dark = false }: { dark?: boolean }) {
@@ -224,9 +226,45 @@ function Control() {
   );
 }
 
-export function PhoneMockup({ screen, className = "", style }: Props) {
+function Boot() {
   return (
-    <div className={`phone ${className}`} style={style}>
+    <div className="boot" aria-hidden="true">
+      <div className="boot__center">
+        <span className="boot__glow" />
+        <img className="boot__logo" src="/logo-white.png" alt="" />
+        <span className="boot__bar">
+          <i />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function PhoneMockup({ screen, className = "", style, boot = false }: Props) {
+  // Bumping `run` remounts the whole phone, which replays every boot animation.
+  const [run, setRun] = useState(0);
+
+  const screens = (
+    <>
+      {screen === "home" && <Home />}
+      {screen === "lock" && <Lock />}
+      {screen === "settings" && <Settings />}
+      {screen === "control" && <Control />}
+    </>
+  );
+
+  const rootStyle = boot
+    ? ({ ...style, "--b0": run === 0 ? "1.2s" : "0.3s", cursor: "pointer" } as CSSProperties)
+    : style;
+
+  return (
+    <div
+      key={run}
+      className={`phone ${boot ? "phone--boot" : ""} ${className}`}
+      style={rootStyle}
+      onClick={boot ? () => setRun((r) => r + 1) : undefined}
+      title={boot ? "Tap to restart" : undefined}
+    >
       <div className="phone__frame">
         <div className="phone__btn phone__btn--a" />
         <div className="phone__btn phone__btn--b" />
@@ -234,10 +272,8 @@ export function PhoneMockup({ screen, className = "", style }: Props) {
         <div className="phone__btn phone__btn--d" />
         <div className="phone__screen">
           <div className="phone__island" />
-          {screen === "home" && <Home />}
-          {screen === "lock" && <Lock />}
-          {screen === "settings" && <Settings />}
-          {screen === "control" && <Control />}
+          {boot ? <div className="scr-wake">{screens}</div> : screens}
+          {boot && <Boot />}
           <div className="phone__glare" />
         </div>
       </div>

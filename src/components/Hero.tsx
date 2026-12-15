@@ -29,10 +29,10 @@ export function Hero() {
           A mobile operating system, designed from the ground up.
         </p>
         <div className="hero__ctas rise" style={{ "--d": "290ms" } as CSSProperties}>
-          <a href="#get" className="btn btn--primary">
+          <a href="#/get" className="btn btn--primary">
             Get early access
           </a>
-          <a href="#overview" className="btn btn--link">
+          <a href="#/overview" className="btn btn--link">
             Learn more <Chevron width="14" height="14" strokeWidth={2.600} />
           </a>
         </div>

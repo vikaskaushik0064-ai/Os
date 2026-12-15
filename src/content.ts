@@ -1,11 +1,11 @@
 // All website copy lives here. Edit freely, no component changes needed.
 
 export const navLinks = [
-  { label: "Overview", href: "#overview" },
-  { label: "Design", href: "#design" },
-  { label: "Features", href: "#features" },
-  { label: "Privacy", href: "#privacy" },
-  { label: "Tech Specs", href: "#specs" },
+  { label: "Overview", href: "#/overview" },
+  { label: "Design", href: "#/design" },
+  { label: "Features", href: "#/features" },
+  { label: "Privacy", href: "#/privacy" },
+  { label: "Tech Specs", href: "#/specs" },
   { label: "Software", href: "#/software" },
 ];
 

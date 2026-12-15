@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { features } from "./content";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
@@ -12,12 +12,17 @@ import { Footer } from "./components/Footer";
 import { isLegalSlug, legalRoutes } from "./legal";
 import { Software } from "./pages/Software";
 
-/** Tiny hash router: "#/legal/privacy", "#/software", anything else shows home. */
+/** Tiny hash router. Every nav item is its own fresh page: "#/overview", "#/design", "#/features",
+ *  "#/privacy", "#/specs", "#/software", "#/get", "#/legal/privacy" ... Anything else shows home. */
+const pageSlugs = ["overview", "design", "features", "privacy", "specs", "software", "get"] as const;
+type PageSlug = (typeof pageSlugs)[number];
+
 function readRoute(): string | null {
   const h = window.location.hash;
-  if (h.startsWith("#/software")) return "software";
-  const m = h.match(/^#\/legal\/([a-z-]+)/);
-  return m && isLegalSlug(m[1]) ? `legal/${m[1]}` : null;
+  const legal = h.match(/^#\/legal\/([a-z-]+)/);
+  if (legal) return isLegalSlug(legal[1]) ? `legal/${legal[1]}` : null;
+  const page = h.match(/^#\/([a-z-]+)/);
+  return page && (pageSlugs as readonly string[]).includes(page[1]) ? page[1] : null;
 }
 
 function useRoute() {
@@ -30,13 +35,58 @@ function useRoute() {
   return route;
 }
 
+const pages: Record<PageSlug, () => ReactNode> = {
+  overview: () => (
+    <>
+      <div className="page-gap" />
+      <Overview />
+      <Cta />
+    </>
+  ),
+  design: () => (
+    <>
+      {features.map((f, i) => (
+        <FeatureSection key={f.id} f={f} flip={i % 2 === 1} />
+      ))}
+      <Cta />
+    </>
+  ),
+  features: () => (
+    <>
+      <div className="page-gap" />
+      <Bento />
+      <Cta />
+    </>
+  ),
+  privacy: () => (
+    <>
+      <Privacy />
+      <Cta />
+    </>
+  ),
+  specs: () => (
+    <>
+      <div className="page-gap" />
+      <Specs />
+      <Cta />
+    </>
+  ),
+  software: () => <Software />,
+  get: () => (
+    <>
+      <div className="page-gap" />
+      <Cta />
+    </>
+  ),
+};
+
 export default function App() {
   const route = useRoute();
 
-  // After switching between home and a legal page, restore scroll position or jump to the section.
+  // After switching between pages, restore scroll position or jump to the section.
   useEffect(() => {
     if (route) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
     const id = window.location.hash.slice(1);
@@ -49,10 +99,10 @@ export default function App() {
     <>
       <Nav />
       <main>
-        {route === "software" ? (
-          <Software />
-        ) : route ? (
+        {route && route.startsWith("legal/") ? (
           legalRoutes[route.slice(6) as keyof typeof legalRoutes]()
+        ) : route ? (
+          pages[route as PageSlug]()
         ) : (
           <>
             <Hero />

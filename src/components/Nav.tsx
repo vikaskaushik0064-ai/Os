@@ -15,7 +15,7 @@ export function Nav() {
     <>
       <header className="nav">
         <nav className="nav__inner" aria-label="Main">
-          <a href="#top" className="nav__logo" aria-label="Blyque OS home">
+          <a href="#/" className="nav__logo" aria-label="Blyque OS home">
             <img className="nav__mark" src="/logo-white.png" alt="Blyque" width="24" height="24" />
           </a>
           <ul className="nav__links">
@@ -25,7 +25,7 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <a href="#get" className="nav__cta">
+          <a href="#/get" className="nav__cta">
             Get Blyque
           </a>
           <button
@@ -49,7 +49,7 @@ export function Nav() {
             </li>
           ))}
           <li style={{ transitionDelay: `${open ? 80 + navLinks.length * 45 : 0}ms` }}>
-            <a href="#get" onClick={() => setOpen(false)}>
+            <a href="#/get" onClick={() => setOpen(false)}>
               Get Blyque
             </a>
           </li>

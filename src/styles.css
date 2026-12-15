@@ -16,6 +16,22 @@
   --orange: #ff9f0a;
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
   --nav-h: 48px;
+  --card: #ffffff;
+  --chip-hover: #e8e8ed;
+  --legal-text: #3a3a3c;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --fg: #f5f5f7;
+  --muted: #a1a1a6;
+  --gray: #161618;
+  --card: #1c1c1e;
+  --line: rgba(255, 255, 255, 0.16);
+  --chip-hover: #2c2c2e;
+  --legal-text: #c7c7cc;
+  color-scheme: dark;
 }
 
 *,
@@ -418,7 +434,7 @@ input {
    OVERVIEW
    ============================================================ */
 .overview {
-  background: #fff;
+  background: var(--bg);
   padding: clamp(120px, 20vw, 260px) 24px clamp(100px, 16vw, 200px);
   text-align: center;
 }
@@ -447,7 +463,7 @@ input {
   overflow: hidden;
 }
 .feat--light {
-  background: #fff;
+  background: var(--bg);
   color: var(--fg);
 }
 .feat--gray {
@@ -548,7 +564,7 @@ input {
   height: 26px;
 }
 .card--light {
-  background: #fff;
+  background: var(--card);
   color: var(--fg);
 }
 .card--light p {
@@ -663,7 +679,7 @@ input {
    SPECS
    ============================================================ */
 .specs {
-  background: #fff;
+  background: var(--bg);
   padding: clamp(80px, 12vw, 150px) 0;
 }
 .specs__group {
@@ -799,7 +815,6 @@ input {
 .foot__note {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
-  max-width: 60em;
 }
 .foot__bar {
   display: flex;
@@ -810,7 +825,11 @@ input {
 }
 .foot__links {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.foot__links .is-placeholder {
+  cursor: default;
 }
 .foot__links a:hover {
   color: var(--fg);
@@ -1399,7 +1418,7 @@ input {
    LEGAL PAGES
    ============================================================ */
 .legal {
-  background: #fff;
+  background: var(--bg);
   padding: calc(var(--nav-h) + 72px) 0 clamp(80px, 10vw, 140px);
   min-height: 100svh;
 }
@@ -1430,11 +1449,11 @@ input {
   transition: background 0.2s ease, color 0.2s ease;
 }
 .legal__tabs a:hover {
-  background: #e8e8ed;
+  background: var(--chip-hover);
 }
 .legal__tabs a.is-active {
   background: var(--fg);
-  color: #fff;
+  color: var(--bg);
 }
 .legal__body {
   margin-top: 48px;
@@ -1442,7 +1461,7 @@ input {
   border-top: 1px solid var(--line);
   font-size: 17px;
   line-height: 1.6;
-  color: #3a3a3c;
+  color: var(--legal-text);
 }
 .legal__body > p {
   margin-bottom: 20px;
@@ -1569,7 +1588,7 @@ input {
   gap: 20px;
 }
 .sw-plan__card {
-  background: #fff;
+  background: var(--card);
   border-radius: 30px;
   padding: 34px;
   min-height: 240px;
@@ -1614,4 +1633,218 @@ input {
   .sw-plan__card {
     min-height: 200px;
   }
+}
+
+/* ============================================================
+   THEME TOGGLE (footer)
+   ============================================================ */
+.foot__bar {
+  align-items: center;
+}
+.foot__right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.theme__switch {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: #d1d1d6;
+  transition: background 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.theme__switch[aria-checked="true"] {
+  background: #30d158;
+}
+.theme__switch:focus-visible {
+  outline: 3px solid rgba(0, 113, 227, 0.5);
+  outline-offset: 2px;
+}
+.theme__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  color: #6e6e73;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1), color 0.3s ease;
+}
+.theme__knob svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.2;
+}
+.theme__switch[aria-checked="true"] .theme__knob {
+  transform: translateX(22px);
+  color: #1c1c1e;
+}
+.theme__switch:active .theme__knob {
+  width: 30px;
+}
+.theme__switch[aria-checked="true"]:active .theme__knob {
+  transform: translateX(18px);
+}
+
+/* brief colour fade when the theme changes */
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease !important;
+}
+
+/* Dedicated pages: keep content clear of the fixed nav */
+.page-gap {
+  height: var(--nav-h);
+  background: var(--bg);
+}
+.page-gap + .bento,
+.page-gap + .specs {
+  padding-top: clamp(48px, 8vw, 100px);
+}
+
+/* ============================================================
+   BOOT SEQUENCE (Software page phone)
+   Timeline, after --b0:  0.0 side button press  ·  0.5 logo fades in
+   1.7 progress bar  ·  4.3 logo exits, screen wakes into the lock screen
+   ============================================================ */
+.phone--boot {
+  --boot-in: calc(var(--b0, 1.2s) + 0.5s);
+  --boot-bar: calc(var(--b0, 1.2s) + 1.7s);
+  --boot-out: calc(var(--b0, 1.2s) + 4.3s);
+}
+.phone--boot .phone__btn--d {
+  animation: btn-press 0.55s ease var(--b0, 1.2s) both;
+}
+@keyframes btn-press {
+  0%, 100% { translate: 0 0; filter: none; }
+  35%, 60% { translate: -0.22em 0; filter: brightness(1.5); }
+}
+
+.boot {
+  position: absolute;
+  inset: 0;
+  z-index: 15; /* above the screen, below the Dynamic Island */
+  background: #000;
+  display: grid;
+  place-items: center;
+  animation: boot-out 1s var(--ease) var(--boot-out) forwards;
+}
+@keyframes boot-out {
+  0% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+.boot__center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: boot-center-out 0.9s cubic-bezier(0.5, 0, 0.75, 0) var(--boot-out) forwards;
+}
+@keyframes boot-center-out {
+  to { opacity: 0; scale: 1.25; filter: blur(0.4em); }
+}
+.boot__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26em;
+  height: 26em;
+  translate: -50% -62%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(77, 163, 255, 0.34), transparent 70%),
+    radial-gradient(closest-side at 65% 60%, rgba(255, 159, 10, 0.14), transparent 70%);
+  filter: blur(0.6em);
+  animation:
+    boot-glow-in 1.8s var(--ease) var(--boot-in) backwards,
+    boot-breathe 2.6s ease-in-out calc(var(--boot-in) + 1.8s) infinite;
+}
+@keyframes boot-glow-in {
+  from { opacity: 0; scale: 0.5; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes boot-breathe {
+  0%, 100% { opacity: 1; scale: 1; }
+  50% { opacity: 0.65; scale: 1.08; }
+}
+.boot__logo {
+  position: relative;
+  width: 6em;
+  height: 6em;
+  object-fit: contain;
+  animation: boot-logo-in 1.4s var(--ease) var(--boot-in) backwards;
+}
+@keyframes boot-logo-in {
+  from { opacity: 0; scale: 0.82; filter: blur(0.9em) brightness(2.2); }
+  60% { filter: blur(0) brightness(1.5); }
+  to { opacity: 1; scale: 1; filter: blur(0) brightness(1); }
+}
+.boot__bar {
+  position: relative;
+  margin-top: 5.2em;
+  width: 8.4em;
+  height: 0.3em;
+  border-radius: 1em;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  animation: boot-bar-in 0.6s var(--ease) var(--boot-bar) backwards;
+}
+.boot__bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #fff, #cfe6ff);
+  box-shadow: 0 0 0.8em rgba(120, 190, 255, 0.8);
+  transform-origin: left center;
+  animation: boot-fill 2.5s cubic-bezier(0.55, 0.1, 0.25, 1) var(--boot-bar) backwards;
+}
+@keyframes boot-bar-in {
+  from { opacity: 0; translate: 0 0.6em; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes boot-fill {
+  0% { transform: scaleX(0); }
+  30% { transform: scaleX(0.34); }
+  62% { transform: scaleX(0.58); }
+  100% { transform: scaleX(1); }
+}
+
+/* The real screen wakes up underneath: starts dim, zoomed and soft, then settles sharp. */
+.scr-wake {
+  position: absolute;
+  inset: 0;
+  animation: wake 1.4s var(--ease) var(--boot-out, 5.5s) backwards;
+}
+.phone--boot .scr-wake {
+  --boot-out: calc(var(--b0, 1.2s) + 4.3s);
+}
+@keyframes wake {
+  from { opacity: 0; scale: 1.1; filter: blur(0.9em) brightness(0.5); }
+  to { opacity: 1; scale: 1; filter: blur(0) brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot { display: none; }
+  .scr-wake, .phone--boot .phone__btn--d { animation: none; }
 }
