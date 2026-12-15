@@ -13,6 +13,7 @@ import { Footer } from "./components/Footer";
 import { NextUp } from "./components/NextUp";
 import { isLegalSlug, legalRoutes } from "./legal";
 import { Software } from "./pages/Software";
+import { Learn } from "./pages/Learn";
 
 /** Tiny hash router. Every nav item is its own fresh page: "#/overview", "#/design", "#/features",
  *  "#/privacy", "#/specs", "#/software", "#/get", "#/legal/privacy" ... Anything else shows home. */
@@ -38,14 +39,7 @@ function useRoute() {
 }
 
 const pages: Record<PageSlug, () => ReactNode> = {
-  overview: () => (
-    <>
-      <div className="page-gap" />
-      <Overview />
-      <NextUp slug="overview" />
-      <Cta />
-    </>
-  ),
+  overview: () => <Learn />,
   design: () => (
     <>
       {features.map((f, i) => (

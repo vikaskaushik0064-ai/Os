@@ -261,3 +261,27 @@ export const appInfo: Record<string, { accent: string; note: string }> = {
   compass: { accent: "#30d158", note: "Location and motion sensors are used only while Compass is open." },
   contacts: { accent: "#ff9f0a", note: "Apps must ask before reading your contacts, and you can allow just some of them." },
 };
+
+// ---------- Learn more page ----------
+export const pillars = [
+  { title: "Built from scratch", body: "Our own boot sequence, kernel, scheduler and compositor. No Linux or Android underneath, so every layer is ours to shape." },
+  { title: "Effortless to use", body: "Glass surfaces, physical motion and one consistent design language, from the lock screen to Settings." },
+  { title: "Private by default", body: "Apps ask before they access anything, and your data is processed on your device first." },
+  { title: "Light and efficient", body: "A lean system with few moving parts, so it starts fast, stays smooth and sips power." },
+];
+
+export const whoFor = [
+  { title: "Everyday users", body: "A phone that feels simple and calm, without clutter or hidden tracking." },
+  { title: "Developers and makers", body: "A small, readable system you can understand, run on a Raspberry Pi and build for." },
+  { title: "Students and learners", body: "See how an operating system really works, from first boot to the home screen." },
+  { title: "Privacy-minded people", body: "Clear permissions and an on-device first approach, designed in from day one." },
+];
+
+export const faqs = [
+  { q: "What is Blyque OS?", a: "Blyque OS is a mobile operating system built from the ground up: its own boot code, kernel, interface and apps. It is in active development." },
+  { q: "Is it based on Android or Linux?", a: "No. It does not use Android or Linux code. That keeps the system small and lets us design every layer around privacy and smoothness." },
+  { q: "Which devices will it run on?", a: "It runs in QEMU today. The first real hardware target is the Raspberry Pi 3B, with more devices considered after that." },
+  { q: "When can I try it?", a: "The Blyque OS 1 beta is planned, and we are not promising a date. Join the early access list and we will email you when it is ready." },
+  { q: "How does Blyque protect my privacy?", a: "Apps must ask before using your camera, microphone, location or files. Each app runs in its own sandbox, data is processed on your device first, and one Privacy page shows what every app can access." },
+  { q: "How much will it cost?", a: "Pricing has not been decided. Early access members will hear about it first." },
+];
