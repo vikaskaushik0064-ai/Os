@@ -230,3 +230,34 @@ export const limits = [
   "Not a phone replacement yet: no cellular, no app store.",
   "Dates are not promised. The order of phases is.",
 ];
+
+// ---------- App screens inside the phone (tap any icon) ----------
+export const privacyPrinciples = [
+  "Every app asks before it touches your camera, microphone, location or files.",
+  "Your data is processed on your device first. Nothing leaves without your consent.",
+  "Each app runs in its own sandbox and cannot read another app's data.",
+  "No hidden tracking. One Privacy page shows what every app can access.",
+];
+
+export const appInfo: Record<string, { accent: string; note: string }> = {
+  camera: { accent: "#8e8e93", note: "The camera turns on only after you allow it, and a green dot shows whenever it is in use." },
+  photos: { accent: "#ff9f0a", note: "Apps see only the photos you pick, never your whole library." },
+  notes: { accent: "#ffd60a", note: "Notes stay on your device. Nothing is uploaded unless you turn sync on." },
+  files: { accent: "#0a84ff", note: "Each app gets its own folder. Your other files stay out of reach unless you share them." },
+  cloud: { accent: "#0a84ff", note: "Blyque Cloud is opt-in, and files are encrypted before they leave your device." },
+  messages: { accent: "#30d158", note: "Your messages stay on your device. Nobody reads them to show you ads." },
+  settings: { accent: "#8e8e93", note: "One Privacy page lists exactly what every app can access, and you can switch any of it off." },
+  recorder: { accent: "#ff375f", note: "The microphone needs your approval, and an orange dot shows whenever it is recording." },
+  translate: { accent: "#30b0c7", note: "Translation is designed to run on your device, so what you type or say stays with you." },
+  tips: { accent: "#ffb340", note: "Tips needs none of your data and works fully offline." },
+  videos: { accent: "#ff375f", note: "Your watch history stays on your device. No profile is built about you." },
+  reminders: { accent: "#ff453a", note: "Reminders stay on your device. Location reminders ask for location access first." },
+  podcasts: { accent: "#af52de", note: "What you listen to stays private. Nobody tracks your plays." },
+  weather: { accent: "#40c8e0", note: "Location is used only while the app is open, and you can share just an approximate area." },
+  shortcuts: { accent: "#af52de", note: "A shortcut can only use what you have allowed. Sensitive actions ask again each time." },
+  stocks: { accent: "#30d158", note: "Your watchlist stays on your device." },
+  books: { accent: "#ff9f0a", note: "Your library and reading habits stay private." },
+  calendar: { accent: "#ff375f", note: "Events stay on your device. Sharing a calendar always needs your approval." },
+  compass: { accent: "#30d158", note: "Location and motion sensors are used only while Compass is open." },
+  contacts: { accent: "#ff9f0a", note: "Apps must ask before reading your contacts, and you can allow just some of them." },
+};

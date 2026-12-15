@@ -1,6 +1,7 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useClock } from "../hooks/useClock";
 import * as I from "./Icons";
+import { appInfo, privacyPrinciples } from "../content";
 
 export type ScreenKind = "home" | "lock" | "settings" | "control";
 
@@ -35,28 +36,85 @@ function StatusBar({ dark = false }: { dark?: boolean }) {
 
 const icon = (id: string) => ({ name: id[0].toUpperCase() + id.slice(1), src: `/icons/${id}.png` });
 
-// Page 1 + page 2 of the home screen; the dock holds four more. 20 icons in total.
-const appPages = [
-  ["calendar", "weather", "notes", "reminders", "files", "cloud", "videos", "podcasts", "books", "stocks", "translate", "shortcuts"],
-  ["recorder", "tips", "compass", "contacts"],
-].map((p) => p.map(icon));
+// One full home page: 16 icons here, 4 more in the dock. 20 icons in total.
+const appList = [
+  "calendar", "weather", "notes", "reminders",
+  "files", "cloud", "videos", "podcasts",
+  "books", "stocks", "translate", "shortcuts",
+  "recorder", "tips", "compass", "contacts",
+].map(icon);
 const dock = ["messages", "photos", "camera", "settings"].map(icon);
 
-function AppIcon({ name, src, label = true }: { name: string; src: string; label?: boolean }) {
+interface OpenApp {
+  name: string;
+  src: string;
+  ox: string;
+  oy: string;
+}
+
+function AppIcon({ name, src, label = true, onOpen }: { name: string; src: string; label?: boolean; onOpen?: (a: OpenApp, el: HTMLElement) => void }) {
   return (
-    <div className="app">
+    <button type="button" className="app" onClick={(e) => onOpen?.({ name, src, ox: "50%", oy: "50%" }, e.currentTarget.querySelector("img")!)}>
       <img className="app__icon" src={src} alt={name} draggable={false} />
       {label && <span className="app__name">{name}</span>}
+    </button>
+  );
+}
+
+/** What opens when you tap an app: an "under development" screen plus how Blyque protects privacy. */
+function AppScreen({ app, closing, onClose, onEnd }: { app: OpenApp; closing: boolean; onClose: () => void; onEnd: () => void }) {
+  const info = appInfo[app.name.toLowerCase()];
+  return (
+    <div
+      className={`appscr ${closing ? "is-closing" : ""}`}
+      style={{ "--ox": app.ox, "--oy": app.oy, "--accent": info?.accent ?? "#2997ff" } as CSSProperties}
+      onAnimationEnd={() => closing && onEnd()}
+    >
+      <StatusBar dark />
+      <div className="appscr__body">
+        <img className="appscr__icon" src={app.src} alt="" />
+        <h2>{app.name}</h2>
+        <p className="appscr__badge">
+          <i /> Under development
+        </p>
+        <p className="appscr__sub">{app.name} is being built for Blyque OS and is not available in the beta yet.</p>
+        <div className="appscr__card">
+          <h3>
+            <I.Lock width="14" height="14" strokeWidth={2.4} /> How Blyque protects your privacy
+          </h3>
+          {info && <p className="appscr__note">{info.note}</p>}
+          <ul>
+            {privacyPrinciples.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <button type="button" className="appscr__home" onClick={onClose} aria-label="Back to home screen">
+        <span className="homebar" />
+      </button>
     </div>
   );
 }
 
 function Home() {
-  const [page, setPage] = useState(0);
-  const pager = useRef<HTMLDivElement>(null);
-  const goTo = (i: number) => pager.current?.scrollTo({ left: i * pager.current.clientWidth, behavior: "smooth" });
+  const root = useRef<HTMLDivElement>(null);
+  const [app, setApp] = useState<OpenApp | null>(null);
+  const [closing, setClosing] = useState(false);
+  const open = (a: OpenApp, icon: HTMLElement) => {
+    const r = icon.getBoundingClientRect();
+    const s = root.current!.getBoundingClientRect();
+    setClosing(false);
+    setApp({ ...a, ox: `${((r.left + r.width / 2 - s.left) / s.width) * 100}%`, oy: `${((r.top + r.height / 2 - s.top) / s.height) * 100}%` });
+  };
+  useEffect(() => {
+    if (!app) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setClosing(true);
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [app]);
   return (
-    <div className="scr scr--home">
+    <div className="scr scr--home" ref={root}>
       <StatusBar dark />
       <div className="widget glass">
         <div className="widget__row">
@@ -69,29 +127,24 @@ function Home() {
           </div>
         </div>
       </div>
-      <div
-        className="pager"
-        ref={pager}
-        onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-      >
-        {appPages.map((pg, i) => (
-          <div className="grid" key={i}>
-            {pg.map((a) => (
-              <AppIcon key={a.name} {...a} />
-            ))}
-          </div>
+      <div className="grid">
+        {appList.map((a) => (
+          <AppIcon key={a.name} {...a} onOpen={open} />
         ))}
       </div>
-      <div className="dots">
-        {appPages.map((_, i) => (
-          <i key={i} className={i === page ? "on" : ""} onClick={() => goTo(i)} />
-        ))}
+      <div className="search glass">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4.5 4.5" />
+        </svg>
+        <span>Search</span>
       </div>
       <div className="dock glass">
         {dock.map((a, i) => (
-          <AppIcon key={a.name + i} {...a} label={false} />
+          <AppIcon key={a.name + i} {...a} label={false} onOpen={open} />
         ))}
       </div>
+      {app && <AppScreen app={app} closing={closing} onClose={() => setClosing(true)} onEnd={() => setApp(null)} />}
     </div>
   );
 }

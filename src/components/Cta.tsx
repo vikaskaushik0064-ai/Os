@@ -1,19 +1,9 @@
-import { useState, type FormEvent } from "react";
 import { Reveal } from "./Reveal";
 
+/** Bottom-of-page banner. The real sign-up form lives on the Get early access page. */
 export function Cta() {
-  const [email, setEmail] = useState("");
-  const [done, setDone] = useState(false);
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email)) return;
-    // Hook this up to your backend (e.g. Supabase insert) when ready.
-    setDone(true);
-  };
-
   return (
-    <section className="cta" id="get">
+    <section className="cta" id="get-banner">
       <div className="cta__bg" aria-hidden="true" />
       <div className="wrap wrap--narrow cta__inner">
         <Reveal>
@@ -23,23 +13,9 @@ export function Cta() {
           <p className="cta__sub">Join the early access list and we'll let you know when it's ready.</p>
         </Reveal>
         <Reveal delay={200}>
-          {done ? (
-            <p className="cta__done">Thank you. You're on the list.</p>
-          ) : (
-            <form className="cta__form" onSubmit={submit}>
-              <input
-                type="email"
-                required
-                placeholder="Email address"
-                aria-label="Email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-              <button type="submit" className="btn btn--primary">
-                Notify me
-              </button>
-            </form>
-          )}
+          <a href="#/get" className="btn btn--primary">
+            Get early access
+          </a>
         </Reveal>
       </div>
     </section>

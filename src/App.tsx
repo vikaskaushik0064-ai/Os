@@ -8,6 +8,7 @@ import { Bento } from "./components/Bento";
 import { Privacy } from "./components/Privacy";
 import { Specs } from "./components/Specs";
 import { Cta } from "./components/Cta";
+import { EarlyAccess } from "./components/EarlyAccess";
 import { Footer } from "./components/Footer";
 import { NextUp } from "./components/NextUp";
 import { isLegalSlug, legalRoutes } from "./legal";
@@ -78,12 +79,7 @@ const pages: Record<PageSlug, () => ReactNode> = {
     </>
   ),
   software: () => <Software />,
-  get: () => (
-    <>
-      <div className="page-gap" />
-      <Cta />
-    </>
-  ),
+  get: () => <EarlyAccess />,
 };
 
 export default function App() {
