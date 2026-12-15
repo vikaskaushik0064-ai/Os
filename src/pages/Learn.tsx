@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { appInfo, faqs, pillars, whoFor } from "../content";
 import { Cta } from "../components/Cta";
 import { NextUp } from "../components/NextUp";
@@ -25,6 +26,20 @@ function Head({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: s
 const apps = Object.keys(appInfo);
 
 export function Learn() {
+  // Coming back from an app page: land on the apps grid instead of the top.
+  useEffect(() => {
+    let go = false;
+    try {
+      go = sessionStorage.getItem("blyque-scroll") === "apps";
+      sessionStorage.removeItem("blyque-scroll");
+    } catch {
+      /* ignore */
+    }
+    if (!go) return;
+    const t = window.setTimeout(() => document.getElementById("apps")?.scrollIntoView(), 60);
+    return () => window.clearTimeout(t);
+  }, []);
+
   return (
     <>
       <div className="page-gap" />
@@ -67,18 +82,20 @@ export function Learn() {
         </div>
       </section>
 
-      <section className="ln ln--gray">
+      <section className="ln ln--gray" id="apps">
         <div className="wrap">
           <Head
             eyebrow="Apps"
             title="Everything you need, built in."
-            sub="Twenty first-party apps are being designed for Blyque OS. They are under development, and each one follows the same privacy rules."
+            sub="Twenty first-party apps are being designed for Blyque OS. They are under development, and each one follows the same privacy rules. Tap any app to see what it does and how it differs from a normal phone."
           />
           <div className="ln__apps">
             {apps.map((a, i) => (
-              <Reveal key={a} delay={(i % 5) * 50} className="ln__app">
-                <img src={`/icons/${a}.png`} alt="" loading="lazy" />
-                <span>{a[0].toUpperCase() + a.slice(1)}</span>
+              <Reveal key={a} delay={(i % 5) * 50} className="ln__appw">
+                <a className="ln__app" href={`#/app/${a}`}>
+                  <img src={`/icons/${a}.png`} alt="" loading="lazy" />
+                  <span>{a[0].toUpperCase() + a.slice(1)}</span>
+                </a>
               </Reveal>
             ))}
           </div>

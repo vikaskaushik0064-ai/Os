@@ -42,15 +42,34 @@ export function Specs() {
 
         <div className="ts__block">
           <Head eyebrow="Architecture" title="Six layers. One job each." sub="Each layer only talks to the one below it, which keeps the system small and easy to reason about." />
-          <ol className="ts__stack">
-            {stack.map((l, i) => (
-              <Reveal as="li" key={l.name} delay={i * 60} className="ts__layer">
-                <span className="ts__idx">{String(stack.length - i).padStart(2, "0")}</span>
-                <h3>{l.name}</h3>
-                <p>{l.body}</p>
-              </Reveal>
-            ))}
-          </ol>
+          <div className="ts__arch">
+            <p className="ts__edge ts__edge--top">What you see and touch</p>
+            <ol className="ts__stack">
+              {stack.map((l, i) => (
+                <Reveal
+                  as="li"
+                  key={l.name}
+                  delay={i * 60}
+                  className="ts__layer"
+                  style={{ "--t": (i / (stack.length - 1)).toFixed(2) }}
+                >
+                  <div className="ts__lhead">
+                    <span className="ts__depth" aria-label={`Layer ${stack.length - i}`}>
+                      L{stack.length - i}
+                    </span>
+                    <h3>{l.name}</h3>
+                  </div>
+                  <p>{l.body}</p>
+                  <ul className="ts__tags" aria-label={`${l.name} contains`}>
+                    {l.tags.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </Reveal>
+              ))}
+            </ol>
+            <p className="ts__edge ts__edge--bottom">Bare hardware</p>
+          </div>
         </div>
 
         <div className="ts__block">

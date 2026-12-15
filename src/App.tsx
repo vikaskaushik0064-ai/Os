@@ -14,6 +14,7 @@ import { NextUp } from "./components/NextUp";
 import { isLegalSlug, legalRoutes } from "./legal";
 import { Software } from "./pages/Software";
 import { Learn } from "./pages/Learn";
+import { AppDetail, isAppSlug } from "./pages/AppDetail";
 
 /** Tiny hash router. Every nav item is its own fresh page: "#/overview", "#/design", "#/features",
  *  "#/privacy", "#/specs", "#/software", "#/get", "#/legal/privacy" ... Anything else shows home. */
@@ -22,6 +23,8 @@ type PageSlug = (typeof pageSlugs)[number];
 
 function readRoute(): string | null {
   const h = window.location.hash;
+  const app = h.match(/^#\/app\/([a-z]+)/);
+  if (app) return isAppSlug(app[1]) ? `app/${app[1]}` : null;
   const legal = h.match(/^#\/legal\/([a-z-]+)/);
   if (legal) return isLegalSlug(legal[1]) ? `legal/${legal[1]}` : null;
   const page = h.match(/^#\/([a-z-]+)/);
@@ -95,7 +98,9 @@ export default function App() {
     <>
       <Nav />
       <main key={route ?? "home"} className="page">
-        {route && route.startsWith("legal/") ? (
+        {route && route.startsWith("app/") ? (
+          <AppDetail id={route.slice(4)} />
+        ) : route && route.startsWith("legal/") ? (
           legalRoutes[route.slice(6) as keyof typeof legalRoutes]()
         ) : route ? (
           pages[route as PageSlug]()

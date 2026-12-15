@@ -42,7 +42,7 @@ export function Disclaimer() {
       </Section>
 
       <Section title="Contact">
-        <p>Questions? Write to {c.contactEmail}.</p>
+        <p>Questions? Write to <a href={`mailto:${c.contactEmail}`}>{c.contactEmail}</a>.</p>
       </Section>
     </LegalLayout>
   );

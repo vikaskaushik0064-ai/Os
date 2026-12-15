@@ -84,7 +84,6 @@ export function EarlyAccess() {
           <ul className="ea__perks">
             {perks.map(([t, b], i) => (
               <Reveal as="li" key={t} delay={220 + i * 70}>
-                <span className="ea__tick" aria-hidden="true">✓</span>
                 <div>
                   <b>{t}</b>
                   <p>{b}</p>

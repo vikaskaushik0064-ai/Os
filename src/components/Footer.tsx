@@ -1,4 +1,4 @@
-import { legalPages } from "../legal/config";
+import { legalConfig, legalPages } from "../legal/config";
 import { ThemeToggle } from "./ThemeToggle";
 
 const explore = [
@@ -23,6 +23,11 @@ export function Footer() {
             <a href="#/get" className="ft__cta">
               Get early access
             </a>
+            <p className="ft__mail">
+              <a href={`mailto:${legalConfig.supportEmail}`}>{legalConfig.supportEmail}</a>
+              <br />
+              <a href={`mailto:${legalConfig.contactEmail}`}>{legalConfig.contactEmail}</a>
+            </p>
           </div>
 
           <nav aria-label="Explore">

@@ -53,7 +53,7 @@ export function CookiePolicy() {
       </Section>
 
       <Section title="6. Contact">
-        <p>Questions about cookies? Write to {c.contactEmail}.</p>
+        <p>Questions about cookies? Write to <a href={`mailto:${c.contactEmail}`}>{c.contactEmail}</a>.</p>
       </Section>
     </LegalLayout>
   );

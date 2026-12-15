@@ -159,12 +159,12 @@ export const techStats = [
 
 // Top of the stack first.
 export const stack = [
-  { name: "Apps", body: "Messages, Camera, Files, Settings and the rest, each in its own sandbox. Apps talk to the system only through a small, permissioned API." },
-  { name: "Blyque Shell", body: "Launcher, lock screen, notification centre, control centre and Settings. The part you see and touch." },
-  { name: "Compositor", body: "Draws every window into the framebuffer, adds glass blur, shadows and animation, and keeps frames paced to the display." },
-  { name: "System services", body: "Input, storage, networking, notifications, permissions and power. Small services with one job each." },
-  { name: "Kernel", body: "Preemptive, timer-driven scheduler, virtual memory, interrupt handling and device drivers. Written for this OS, not borrowed." },
-  { name: "Boot", body: "Pi firmware loads our kernel image, our boot code sets up the CPU, memory and timers, then hands over to the kernel." },
+  { name: "Apps", tags: ["Messages", "Camera", "Files", "Settings", "Sandboxed"], body: "Messages, Camera, Files, Settings and the rest, each in its own sandbox. Apps talk to the system only through a small, permissioned API." },
+  { name: "Blyque Shell", tags: ["Launcher", "Lock screen", "Notification centre", "Control centre"], body: "Launcher, lock screen, notification centre, control centre and Settings. The part you see and touch." },
+  { name: "Compositor", tags: ["Glass blur", "Shadows", "Animation", "Frame pacing"], body: "Draws every window into the framebuffer, adds glass blur, shadows and animation, and keeps frames paced to the display." },
+  { name: "System services", tags: ["Input", "Storage", "Networking", "Permissions", "Power"], body: "Input, storage, networking, notifications, permissions and power. Small services with one job each." },
+  { name: "Kernel", tags: ["Scheduler", "Virtual memory", "Interrupts", "Drivers"], body: "Preemptive, timer-driven scheduler, virtual memory, interrupt handling and device drivers. Written for this OS, not borrowed." },
+  { name: "Boot", tags: ["Pi firmware", "CPU setup", "Memory", "Timers"], body: "Pi firmware loads our kernel image, our boot code sets up the CPU, memory and timers, then hands over to the kernel." },
 ];
 
 export const bootSteps = [

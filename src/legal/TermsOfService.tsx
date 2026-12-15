@@ -112,7 +112,7 @@ export function TermsOfService() {
 
       <Section title="14. Contact">
         <p>
-          Questions about these Terms? Write to {c.contactEmail} or {c.address}.
+          Questions about these Terms? Write to <a href={`mailto:${c.contactEmail}`}>{c.contactEmail}</a> or {c.address}.
         </p>
       </Section>
     </LegalLayout>

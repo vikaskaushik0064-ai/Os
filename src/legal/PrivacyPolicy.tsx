@@ -85,7 +85,7 @@ export function PrivacyPolicy() {
         <p>
           Subject to applicable law, including the Digital Personal Data Protection Act, 2023 of India, you may have the
           right to access your personal data, correct or update it, request its erasure, withdraw consent, and nominate
-          another person to exercise your rights. To use any of these rights, write to us at {c.contactEmail}.
+          another person to exercise your rights. To use any of these rights, write to us at <a href={`mailto:${c.contactEmail}`}>{c.contactEmail}</a>.
         </p>
       </Section>
 
@@ -117,7 +117,7 @@ export function PrivacyPolicy() {
           <br />
           {c.address}
           <br />
-          Email: {c.contactEmail}
+          Email: <a href={`mailto:${c.contactEmail}`}>{c.contactEmail}</a>
         </p>
       </Section>
     </LegalLayout>
