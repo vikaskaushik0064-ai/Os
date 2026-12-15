@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { useScrollY } from "../hooks/useScrollY";
-import { PhoneMockup } from "./PhoneMockup";
+import { IconField } from "./IconField";
 import { Chevron } from "./Icons";
 
 export function Hero() {
@@ -37,8 +37,8 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <div className="hero__phone rise rise--slow" style={{ "--d": "380ms", ...phoneStyle } as CSSProperties}>
-        <PhoneMockup screen="home" />
+      <div className="hero__phone hero__phone--field rise rise--slow" style={{ "--d": "380ms", ...phoneStyle } as CSSProperties}>
+        <IconField />
         <div className="hero__glow" aria-hidden="true" />
       </div>
     </section>

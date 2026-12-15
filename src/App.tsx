@@ -9,6 +9,8 @@ import { Privacy } from "./components/Privacy";
 import { Specs } from "./components/Specs";
 import { Cta } from "./components/Cta";
 import { EarlyAccess } from "./components/EarlyAccess";
+import { Highlights } from "./components/Highlights";
+import { More } from "./components/More";
 import { Footer } from "./components/Footer";
 import { NextUp } from "./components/NextUp";
 import { isLegalSlug, legalRoutes } from "./legal";
@@ -48,6 +50,7 @@ const pages: Record<PageSlug, () => ReactNode> = {
       {features.map((f, i) => (
         <FeatureSection key={f.id} f={f} flip={i % 2 === 1} />
       ))}
+      <More />
       <NextUp slug="design" />
       <Cta />
     </>
@@ -108,12 +111,14 @@ export default function App() {
           <>
             <Hero />
             <Overview />
+            <Highlights />
             {features.map((f, i) => (
               <FeatureSection key={f.id} f={f} flip={i % 2 === 1} />
             ))}
             <Bento />
             <Privacy />
             <Specs />
+            <More />
             <Cta />
           </>
         )}

@@ -1,5 +1,5 @@
 import { privacyPoints } from "../content";
-import { PhoneMockup } from "./PhoneMockup";
+import { PrivacyLab } from "./Labs";
 import { Reveal } from "./Reveal";
 
 export function Privacy() {
@@ -23,7 +23,7 @@ export function Privacy() {
           </ul>
         </div>
         <Reveal delay={150} className="priv__device">
-          <PhoneMockup screen="control" />
+          <PrivacyLab />
         </Reveal>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import type { Feature } from "../content";
-import { PhoneMockup } from "./PhoneMockup";
+import { GlassLab, LockLab, SettingsLab } from "./Labs";
 import { Reveal } from "./Reveal";
 
 export function FeatureSection({ f, flip }: { f: Feature; flip: boolean }) {
@@ -18,7 +18,7 @@ export function FeatureSection({ f, flip }: { f: Feature; flip: boolean }) {
           </Reveal>
         </div>
         <Reveal delay={120} className="feat__device">
-          <PhoneMockup screen={f.screen} />
+          {f.screen === "home" ? <GlassLab /> : f.screen === "lock" ? <LockLab /> : <SettingsLab />}
         </Reveal>
       </div>
     </section>
