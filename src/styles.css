@@ -1848,3 +1848,284 @@ html.theme-anim *::after {
   .boot { display: none; }
   .scr-wake, .phone--boot .phone__btn--d { animation: none; }
 }
+
+/* ============================================================
+   REALISTIC DEVICE: titanium frame, thin bezel, punch-hole camera
+   (appended last so it overrides the earlier phone styles)
+   ============================================================ */
+.phone__frame {
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.38) 0%, transparent 16%, transparent 84%, rgba(255, 255, 255, 0.3) 100%),
+    linear-gradient(180deg, #a3a3a9 0%, #55555b 7%, #2a2a2e 26%, #4a4a50 50%, #2a2a2e 74%, #6b6b72 100%);
+  box-shadow:
+    inset 0 0 0 0.1em rgba(255, 255, 255, 0.6),
+    inset 0 0 0.5em 0.12em rgba(0, 0, 0, 0.55),
+    0 0 0 0.08em rgba(0, 0, 0, 0.75),
+    0 0.5em 1.2em rgba(0, 0, 0, 0.35),
+    0 3em 6em -1.2em rgba(0, 0, 0, 0.6);
+}
+.phone__frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.4) 0%, transparent 24%, transparent 68%, rgba(255, 255, 255, 0.2) 100%);
+  mix-blend-mode: overlay;
+}
+.phone__screen {
+  /* the black bezel is drawn around the screen, inside the metal frame */
+  box-shadow:
+    0 0 0 0.42em #040405,
+    0 0 0 0.5em rgba(255, 255, 255, 0.07);
+}
+.phone__cam {
+  position: absolute;
+  z-index: 20;
+  top: 1.2em;
+  left: 50%;
+  translate: -50% 0;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #34406a 0, #0d1020 26%, #000 62%);
+  box-shadow:
+    0 0 0 0.13em #030304,
+    0 0 0 0.2em rgba(255, 255, 255, 0.07),
+    inset 0 0 0.3em rgba(90, 130, 255, 0.55);
+}
+.phone__cam::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  top: 24%;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: rgba(170, 200, 255, 0.6);
+  filter: blur(0.05em);
+}
+.phone__glare {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 7%);
+}
+
+/* App icons: your PNG set, two swipeable home pages */
+.pager {
+  position: absolute;
+  top: 17.4em;
+  left: 0;
+  right: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.pager::-webkit-scrollbar { display: none; }
+.pager .grid {
+  position: static;
+  flex: none;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 1.8em;
+  align-content: start;
+  scroll-snap-align: start;
+}
+.app__icon {
+  display: block;
+  width: 5.8em;
+  height: 5.8em;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 0.35em 0.6em rgba(0, 0, 0, 0.28));
+  transition: transform 0.25s var(--ease);
+}
+.app:active .app__icon { transform: scale(0.9); }
+.dots i { cursor: pointer; transition: background 0.3s, transform 0.3s; }
+.dots i.on { transform: scale(1.15); }
+.notif__icon {
+  display: block;
+  width: 3.6em;
+  height: 3.6em;
+  border-radius: 0;
+  background: none;
+}
+
+/* Design page: spotlight + slow float so each device feels like a product shot */
+.feat__device { position: relative; }
+.feat__device::before {
+  content: "";
+  position: absolute;
+  inset: 6% -12%;
+  z-index: 0;
+  background: radial-gradient(closest-side, rgba(41, 151, 255, 0.26), transparent 70%);
+  filter: blur(34px);
+  pointer-events: none;
+}
+.feat__device .phone {
+  position: relative;
+  z-index: 1;
+  animation: phone-float 8s ease-in-out infinite;
+}
+@keyframes phone-float {
+  50% { translate: 0 -0.9em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feat__device .phone { animation: none; }
+}
+
+/* ============================================================
+   FOOTER (multi-column)
+   ============================================================ */
+.ft {
+  background: var(--gray);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  padding: clamp(56px, 8vw, 96px) 0 30px;
+  border-top: 0.5px solid var(--line);
+}
+.ft__top {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 40px 32px;
+}
+.ft__logo { height: 30px; width: auto; display: block; }
+.ft__logo--dark { display: none; }
+:root[data-theme="dark"] .ft__logo--light { display: none; }
+:root[data-theme="dark"] .ft__logo--dark { display: block; }
+.ft__tag {
+  margin: 18px 0 22px;
+  max-width: 24ch;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+.ft__cta {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.25s, transform 0.25s var(--ease);
+}
+.ft__cta:hover { background: var(--blue-hi); transform: translateY(-1px); }
+.ft h4 {
+  margin: 0 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.ft ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.ft nav a { color: var(--muted); transition: color 0.2s; }
+.ft nav a:hover { color: var(--fg); }
+.ft__soon { display: flex; align-items: center; gap: 8px; opacity: 0.7; }
+.ft__soon em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 0.5px solid var(--line);
+}
+.ft__bottom {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: 24px;
+  border-top: 0.5px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+}
+.ft__copy { margin: 0 0 6px; color: var(--fg); }
+.ft__note { margin: 0; max-width: 62ch; font-size: 12px; }
+@media (max-width: 900px) {
+  .ft__top { grid-template-columns: repeat(2, 1fr); }
+  .ft__brand { grid-column: 1 / -1; }
+}
+
+/* ============================================================
+   PAGE POLISH
+   ============================================================ */
+.page { animation: page-in 0.8s var(--ease) both; }
+@keyframes page-in {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+::selection { background: rgba(0, 113, 227, 0.28); }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid #2997ff;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.nav__links a, .sheet a { transition: opacity 0.25s, color 0.25s; }
+.nav__links a[aria-current="page"], .sheet a[aria-current="page"] { color: #fff; opacity: 1; }
+.nav__links li { position: relative; }
+.nav__links a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #2997ff;
+  box-shadow: 0 0 8px #2997ff;
+}
+.btn--primary { transition: background 0.25s, transform 0.25s var(--ease), box-shadow 0.25s; }
+.btn--primary:hover { box-shadow: 0 10px 28px -10px rgba(0, 113, 227, 0.7); transform: translateY(-1px); }
+.card, .sw-plan__card {
+  transition:
+    opacity 0.95s var(--ease) var(--d, 0ms),
+    transform 0.95s var(--ease) var(--d, 0ms),
+    translate 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+}
+.card:hover, .sw-plan__card:hover {
+  translate: 0 -6px;
+  box-shadow: 0 28px 50px -24px rgba(0, 0, 0, 0.4);
+}
+.specs__row { transition: background 0.25s; }
+.specs__row:hover { background: var(--chip-hover); }
+
+.next {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(48px, 8vw, 90px) 24px;
+  background: var(--bg);
+  color: var(--fg);
+  border-top: 0.5px solid var(--line);
+  transition: background 0.3s;
+}
+.next span { font-size: 15px; color: var(--muted); }
+.next b {
+  font-size: clamp(30px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.next i {
+  font-style: normal;
+  font-size: clamp(26px, 4vw, 44px);
+  color: #2997ff;
+  transition: translate 0.4s var(--ease);
+}
+.next:hover i { translate: 10px 0; }
+.next:hover { background: var(--gray); }
+
+@media (prefers-reduced-motion: reduce) {
+  .page { animation: none; }
+  .card:hover, .sw-plan__card:hover { translate: none; }
+}

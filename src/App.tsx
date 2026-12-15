@@ -9,6 +9,7 @@ import { Privacy } from "./components/Privacy";
 import { Specs } from "./components/Specs";
 import { Cta } from "./components/Cta";
 import { Footer } from "./components/Footer";
+import { NextUp } from "./components/NextUp";
 import { isLegalSlug, legalRoutes } from "./legal";
 import { Software } from "./pages/Software";
 
@@ -40,6 +41,7 @@ const pages: Record<PageSlug, () => ReactNode> = {
     <>
       <div className="page-gap" />
       <Overview />
+      <NextUp slug="overview" />
       <Cta />
     </>
   ),
@@ -48,6 +50,7 @@ const pages: Record<PageSlug, () => ReactNode> = {
       {features.map((f, i) => (
         <FeatureSection key={f.id} f={f} flip={i % 2 === 1} />
       ))}
+      <NextUp slug="design" />
       <Cta />
     </>
   ),
@@ -55,12 +58,14 @@ const pages: Record<PageSlug, () => ReactNode> = {
     <>
       <div className="page-gap" />
       <Bento />
+      <NextUp slug="features" />
       <Cta />
     </>
   ),
   privacy: () => (
     <>
       <Privacy />
+      <NextUp slug="privacy" />
       <Cta />
     </>
   ),
@@ -68,6 +73,7 @@ const pages: Record<PageSlug, () => ReactNode> = {
     <>
       <div className="page-gap" />
       <Specs />
+      <NextUp slug="specs" />
       <Cta />
     </>
   ),
@@ -98,7 +104,7 @@ export default function App() {
   return (
     <>
       <Nav />
-      <main>
+      <main key={route ?? "home"} className="page">
         {route && route.startsWith("legal/") ? (
           legalRoutes[route.slice(6) as keyof typeof legalRoutes]()
         ) : route ? (

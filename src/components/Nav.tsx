@@ -3,6 +3,12 @@ import { navLinks } from "../content";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => {
+    const on = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -21,7 +27,9 @@ export function Nav() {
           <ul className="nav__links">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+                <a href={l.href} aria-current={hash === l.href ? "page" : undefined}>
+                  {l.label}
+                </a>
               </li>
             ))}
           </ul>
@@ -43,7 +51,7 @@ export function Nav() {
         <ul>
           {navLinks.map((l, i) => (
             <li key={l.href} style={{ transitionDelay: `${open ? 80 + i * 45 : 0}ms` }}>
-              <a href={l.href} onClick={() => setOpen(false)}>
+              <a href={l.href} aria-current={hash === l.href ? "page" : undefined} onClick={() => setOpen(false)}>
                 {l.label}
               </a>
             </li>

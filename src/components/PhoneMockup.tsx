@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useClock } from "../hooks/useClock";
 import * as I from "./Icons";
 
@@ -33,38 +33,28 @@ function StatusBar({ dark = false }: { dark?: boolean }) {
   );
 }
 
-const apps: { name: string; icon: ReactNode; bg: string }[] = [
-  { name: "Messages", icon: <I.Message />, bg: "linear-gradient(160deg,#5be37d,#1ea84a)" },
-  { name: "Calendar", icon: <I.Calendar />, bg: "linear-gradient(160deg,#ff6b6b,#e0245e)" },
-  { name: "Photos", icon: <I.Photos />, bg: "linear-gradient(160deg,#ffd75e,#ff8a3d)" },
-  { name: "Camera", icon: <I.Camera />, bg: "linear-gradient(160deg,#8e9aaf,#3b4252)" },
-  { name: "Clock", icon: <I.Clock />, bg: "linear-gradient(160deg,#3a3a40,#0c0c0e)" },
-  { name: "Notes", icon: <I.Notes />, bg: "linear-gradient(160deg,#ffe36e,#f5b800)" },
-  { name: "Music", icon: <I.Music />, bg: "linear-gradient(160deg,#ff7a8a,#d6134a)" },
-  { name: "Files", icon: <I.Folder />, bg: "linear-gradient(160deg,#5ab2ff,#0a63e0)" },
-  { name: "Browser", icon: <I.Globe />, bg: "linear-gradient(160deg,#6dc3ff,#1b6fe8)" },
-  { name: "Settings", icon: <I.Gear />, bg: "linear-gradient(160deg,#a7adb8,#5f6572)" },
-];
+const icon = (id: string) => ({ name: id[0].toUpperCase() + id.slice(1), src: `/icons/${id}.png` });
 
-const dock: typeof apps = [
-  { name: "Phone", icon: <I.Phone />, bg: "linear-gradient(160deg,#5be37d,#1ea84a)" },
-  { name: "Browser", icon: <I.Globe />, bg: "linear-gradient(160deg,#6dc3ff,#1b6fe8)" },
-  { name: "Messages", icon: <I.Message />, bg: "linear-gradient(160deg,#5be37d,#1ea84a)" },
-  { name: "Music", icon: <I.Music />, bg: "linear-gradient(160deg,#ff7a8a,#d6134a)" },
-];
+// Page 1 + page 2 of the home screen; the dock holds four more. 20 icons in total.
+const appPages = [
+  ["calendar", "weather", "notes", "reminders", "files", "cloud", "videos", "podcasts", "books", "stocks", "translate", "shortcuts"],
+  ["recorder", "tips", "compass", "contacts"],
+].map((p) => p.map(icon));
+const dock = ["messages", "photos", "camera", "settings"].map(icon);
 
-function AppIcon({ name, icon, bg, label = true }: (typeof apps)[number] & { label?: boolean }) {
+function AppIcon({ name, src, label = true }: { name: string; src: string; label?: boolean }) {
   return (
     <div className="app">
-      <div className="app__icon" style={{ background: bg }}>
-        {icon}
-      </div>
+      <img className="app__icon" src={src} alt={name} draggable={false} />
       {label && <span className="app__name">{name}</span>}
     </div>
   );
 }
 
 function Home() {
+  const [page, setPage] = useState(0);
+  const pager = useRef<HTMLDivElement>(null);
+  const goTo = (i: number) => pager.current?.scrollTo({ left: i * pager.current.clientWidth, behavior: "smooth" });
   return (
     <div className="scr scr--home">
       <StatusBar dark />
@@ -79,15 +69,23 @@ function Home() {
           </div>
         </div>
       </div>
-      <div className="grid">
-        {apps.map((a) => (
-          <AppIcon key={a.name} {...a} />
+      <div
+        className="pager"
+        ref={pager}
+        onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+      >
+        {appPages.map((pg, i) => (
+          <div className="grid" key={i}>
+            {pg.map((a) => (
+              <AppIcon key={a.name} {...a} />
+            ))}
+          </div>
         ))}
       </div>
       <div className="dots">
-        <i className="on" />
-        <i />
-        <i />
+        {appPages.map((_, i) => (
+          <i key={i} className={i === page ? "on" : ""} onClick={() => goTo(i)} />
+        ))}
       </div>
       <div className="dock glass">
         {dock.map((a, i) => (
@@ -126,9 +124,7 @@ function Lock() {
         </div>
       </div>
       <div className="notif glass">
-        <div className="notif__icon" style={{ background: apps[0].bg }}>
-          <I.Message width="16" height="16" />
-        </div>
+        <img className="notif__icon" src="/icons/messages.png" alt="" />
         <div className="notif__text">
           <b>Messages</b>
           <span>Welcome to Blyque OS. Swipe up to begin.</span>
@@ -271,7 +267,7 @@ export function PhoneMockup({ screen, className = "", style, boot = false }: Pro
         <div className="phone__btn phone__btn--c" />
         <div className="phone__btn phone__btn--d" />
         <div className="phone__screen">
-          <div className="phone__island" />
+          <div className="phone__cam" />
           {boot ? <div className="scr-wake">{screens}</div> : screens}
           {boot && <Boot />}
           <div className="phone__glare" />
